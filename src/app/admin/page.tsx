@@ -33,10 +33,17 @@ export default function AdminDashboard() {
           <h1 className="text-3xl font-bold tracking-tight">Admin Dashboard</h1>
           <p className="text-muted">Manage your content here.</p>
         </div>
-        <Button variant="outline" onClick={() => signOut()}>
-          <LogOut size={16} className="mr-2" />
-          Sign Out
-        </Button>
+        <div className="flex items-center gap-2">
+          <Button asChild variant="outline">
+            <Link href="/admin/settings">
+              Settings
+            </Link>
+          </Button>
+          <Button variant="outline" onClick={() => signOut()}>
+            <LogOut size={16} className="mr-2" />
+            Sign Out
+          </Button>
+        </div>
       </div>
 
       {/* Projects Section */}

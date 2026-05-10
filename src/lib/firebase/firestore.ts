@@ -20,10 +20,14 @@ import type { Project, JournalEntry, GalleryItem } from "@/types";
 const projectsCol = collection(db, "projects");
 
 export async function getProjects(featuredOnly = false): Promise<Project[]> {
-  const constraints: QueryConstraint[] = [orderBy("order", "asc")];
-  if (featuredOnly) constraints.unshift(where("featured", "==", true));
-  const snap = await getDocs(query(projectsCol, ...constraints));
-  return snap.docs.map((d) => ({ id: d.id, ...d.data() }) as Project);
+  const snap = await getDocs(query(projectsCol, orderBy("order", "asc")));
+  let projects = snap.docs.map((d) => ({ id: d.id, ...d.data() }) as Project);
+  
+  if (featuredOnly) {
+    projects = projects.filter((p) => p.featured);
+  }
+  
+  return projects;
 }
 
 export async function getProjectBySlug(
@@ -136,4 +140,23 @@ export async function updateGalleryItem(
 
 export async function deleteGalleryItem(id: string): Promise<void> {
   await deleteDoc(doc(db, "gallery", id));
+}
+
+// ─── Settings ────────────────────────────────────────────────────────────────
+
+export interface ProfileSettings {
+  avatarUrl?: string;
+  // Can add bio, name, etc. later if needed
+}
+
+export async function getProfileSettings(): Promise<ProfileSettings | null> {
+  const snap = await getDoc(doc(db, "settings", "profile"));
+  if (!snap.exists()) return null;
+  return snap.data() as ProfileSettings;
+}
+
+export async function updateProfileSettings(data: ProfileSettings): Promise<void> {
+  // Use updateDoc if it exists, or setDoc with merge if it doesn't
+  const { setDoc } = await import("firebase/firestore");
+  await setDoc(doc(db, "settings", "profile"), data, { merge: true });
 }

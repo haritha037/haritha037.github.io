@@ -37,51 +37,54 @@ export default function Navbar() {
           : "bg-transparent"
       )}
     >
-      <div className="mx-auto flex max-w-5xl items-center justify-between px-4 py-3 sm:px-6">
+      <div className="mx-auto flex w-full items-center justify-between px-4 py-4 sm:px-8 lg:px-12">
         {/* Logo */}
         <Link
           href="/"
-          className="group flex items-center gap-2 text-foreground transition-opacity hover:opacity-80"
+          className="group flex items-center gap-3 text-foreground transition-opacity hover:opacity-80"
           aria-label="Haritha Bandara — Home"
         >
-          <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-primary text-primary-foreground text-sm font-bold">
+          <span className="flex h-10 w-10 items-center justify-center rounded-lg bg-primary text-primary-foreground text-base font-bold">
             H
           </span>
-          <span className="font-semibold tracking-tight">
+          <span className="font-semibold tracking-tight text-xl">
             Haritha<span className="text-primary">.</span>
           </span>
         </Link>
 
-        {/* Desktop nav */}
-        <nav className="hidden md:flex items-center gap-1" aria-label="Main navigation">
-          {navLinks.map(({ href, label }) => (
-            <Link
-              key={href}
-              href={href}
-              className={cn(
-                "rounded-lg px-3 py-2 text-sm font-medium transition-colors duration-150",
-                pathname === href
-                  ? "bg-primary/10 text-primary"
-                  : "text-muted hover:text-foreground hover:bg-surface-hover"
-              )}
-            >
-              {label}
-            </Link>
-          ))}
-        </nav>
+        {/* Right side group */}
+        <div className="flex items-center gap-6">
+          {/* Desktop nav */}
+          <nav className="hidden md:flex items-center gap-2" aria-label="Main navigation">
+            {navLinks.map(({ href, label }) => (
+              <Link
+                key={href}
+                href={href}
+                className={cn(
+                  "rounded-lg px-4 py-2.5 text-base font-medium transition-colors duration-150",
+                  pathname === href
+                    ? "bg-primary/10 text-primary"
+                    : "text-muted hover:text-foreground hover:bg-surface-hover"
+                )}
+              >
+                {label}
+              </Link>
+            ))}
+          </nav>
 
-        {/* Right controls */}
-        <div className="flex items-center gap-2">
-          <ThemeToggle />
-          {/* Mobile menu button */}
-          <button
-            className="flex h-9 w-9 items-center justify-center rounded-lg border border-border bg-surface text-muted transition-all hover:text-foreground hover:bg-surface-hover md:hidden"
-            onClick={() => setMobileOpen((o) => !o)}
-            aria-label={mobileOpen ? "Close menu" : "Open menu"}
-            aria-expanded={mobileOpen}
-          >
-            {mobileOpen ? <X size={16} /> : <Menu size={16} />}
-          </button>
+          {/* Right controls */}
+          <div className="flex items-center gap-2">
+            <ThemeToggle />
+            {/* Mobile menu button */}
+            <button
+              className="flex h-9 w-9 items-center justify-center rounded-lg border border-border bg-surface text-muted transition-all hover:text-foreground hover:bg-surface-hover md:hidden"
+              onClick={() => setMobileOpen((o) => !o)}
+              aria-label={mobileOpen ? "Close menu" : "Open menu"}
+              aria-expanded={mobileOpen}
+            >
+              {mobileOpen ? <X size={16} /> : <Menu size={16} />}
+            </button>
+          </div>
         </div>
       </div>
 
@@ -97,7 +100,7 @@ export default function Navbar() {
                 key={href}
                 href={href}
                 className={cn(
-                  "rounded-lg px-3 py-2.5 text-sm font-medium transition-colors",
+                  "rounded-lg px-3 py-2.5 text-base font-medium transition-colors",
                   pathname === href
                     ? "bg-primary/10 text-primary"
                     : "text-muted hover:text-foreground hover:bg-surface-hover"

@@ -5,9 +5,11 @@ import {
   deleteObject,
 } from "firebase/storage";
 import { storage } from "./config";
+import imageCompression from "browser-image-compression";
 
 /**
  * Uploads a file to Firebase Storage and returns the public download URL.
+ * Automatically compresses images before upload.
  * @param file - The file to upload
  * @param path - Storage path (e.g. "projects/cover.jpg")
  * @param onProgress - Optional callback for upload progress (0-100)
@@ -17,8 +19,24 @@ export async function uploadFile(
   path: string,
   onProgress?: (progress: number) => void
 ): Promise<string> {
+  let fileToUpload = file;
+
+  // Compress images before upload
+  if (file.type.startsWith("image/")) {
+    try {
+      const options = {
+        maxSizeMB: 1, // Max file size in MB
+        maxWidthOrHeight: 1920, // Max width/height
+        useWebWorker: true,
+      };
+      fileToUpload = await imageCompression(file, options);
+    } catch (error) {
+      console.warn("Image compression failed, uploading original file", error);
+    }
+  }
+
   const storageRef = ref(storage, path);
-  const uploadTask = uploadBytesResumable(storageRef, file);
+  const uploadTask = uploadBytesResumable(storageRef, fileToUpload);
 
   return new Promise((resolve, reject) => {
     uploadTask.on(
