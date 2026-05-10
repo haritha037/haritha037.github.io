@@ -21,8 +21,8 @@ const formSchema = z.object({
   githubUrl: z.string().url().optional().or(z.literal("")),
   liveUrl: z.string().url().optional().or(z.literal("")),
   videoUrls: z.string().optional(), // comma separated
-  featured: z.boolean().default(false),
-  order: z.number().int().default(0),
+  featured: z.boolean(),
+  order: z.number().int(),
 });
 
 type FormData = z.infer<typeof formSchema>;
