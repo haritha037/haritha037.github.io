@@ -222,18 +222,18 @@ portfolio/
 **Goal:** A working site with the core layout, project showcase, and basic admin for projects.
 
 #### 1.1 Setup & Infrastructure
-- [ ] Initialize Git repository locally
-- [ ] Create GitHub repository
-- [ ] Run `npx create-next-app@latest` with TypeScript, Tailwind, App Router, ESLint
-- [ ] Configure `next.config.ts` for static export (`output: 'export'`, `images: { unoptimized: true }`)
-- [ ] Set up `.gitignore` (include `.env.local`)
-- [ ] Create Firebase project (Firestore + Storage + Auth)
-- [ ] Configure `.env.local` with Firebase credentials
-- [ ] Set up GitHub Actions workflow (`.github/workflows/deploy.yml`)
+- [x] Initialize Git repository locally
+- [x] Create GitHub repository
+- [x] Run `npx create-next-app@latest` with TypeScript, Tailwind, App Router, ESLint
+- [x] Configure `next.config.ts` for static export (`output: 'export'`, `images: { unoptimized: true }`)
+- [x] Set up `.gitignore` (include `.env.local`)
+- [x] Create Firebase project (Firestore + Storage + Auth)
+- [x] Configure `.env.local` with Firebase credentials
+- [x] Set up GitHub Actions workflow (`.github/workflows/deploy.yml`)
 - [ ] Configure GitHub Pages source → GitHub Actions
 - [ ] Set up GitHub Secrets for Firebase env vars
-- [ ] Initialize Tailwind theme (colors, fonts, dark mode via `class` strategy)
-- [ ] Install core dependencies:
+- [x] Initialize Tailwind theme (colors, fonts, dark mode via `class` strategy)
+- [x] Install core dependencies:
   - `firebase`
   - `react-markdown`, `remark-gfm`, `rehype-highlight`
   - `next-themes`
@@ -242,37 +242,37 @@ portfolio/
   - `lucide-react`
 
 #### 1.2 Design System
-- [ ] Define CSS custom properties for theme colors (light/dark)
-- [ ] Configure Tailwind with consistent color palette, spacing scale
-- [ ] Set up Google Fonts (Inter for body, JetBrains Mono for code)
-- [ ] Implement dark/light mode toggle (persisted via next-themes)
-- [ ] Build base UI components: `Button`, `Card`, `Badge`, `Input`, `Textarea`
-- [ ] Build `Navbar` with theme toggle + admin link
-- [ ] Build `Footer`
+- [x] Define CSS custom properties for theme colors (light/dark)
+- [x] Configure Tailwind with consistent color palette, spacing scale
+- [x] Set up Google Fonts (Inter for body, JetBrains Mono for code)
+- [x] Implement dark/light mode toggle (persisted via next-themes)
+- [x] Build base UI components: `Button`, `Card`, `Badge`, `Input`, `Textarea`
+- [x] Build `Navbar` with theme toggle + admin link
+- [x] Build `Footer`
 
 #### 1.3 Landing Page
-- [ ] Hero section (name, title, short bio, CTA buttons)
-- [ ] Featured Projects section (cards pulled from Firestore)
-- [ ] Skills / Tech section
-- [ ] Brief About section
-- [ ] Social links (GitHub, LinkedIn, email)
+- [x] Hero section (name, title, short bio, CTA buttons)
+- [x] Featured Projects section (cards pulled from Firestore)
+- [x] Skills / Tech section
+- [x] Brief About section
+- [x] Social links (GitHub, LinkedIn, email)
 
 #### 1.4 Projects Section
-- [ ] Projects listing page with filter by tag
-- [ ] Project detail page with:
+- [x] Projects listing page with filter by tag
+- [x] Project detail page with:
   - Cover image, full markdown description (rendered), image gallery (lightbox)
   - YouTube embed(s), GitHub/Live links, Tags
 
 #### 1.5 Admin — Projects
-- [ ] Firebase Auth setup (Email/Password)
-- [ ] Login page (`/admin/login`)
-- [ ] Auth guard on `/admin/**` routes
-- [ ] Admin layout with sidebar navigation
-- [ ] Project creation form with:
+- [x] Firebase Auth setup (Email/Password)
+- [x] Login page (`/admin/login`)
+- [x] Auth guard on `/admin/**` routes
+- [x] Admin layout with sidebar navigation
+- [x] Project creation form with:
   - All fields, markdown editor with live preview, cover image + image uploads
   - YouTube URL inputs, featured / order toggles
-- [ ] Project edit form (pre-populated), delete with Storage cleanup
-- [ ] Admin dashboard showing all projects
+- [x] Project edit form (pre-populated), delete with Storage cleanup
+- [x] Admin dashboard showing all projects
 
 **Commit milestone:** `feat: MVP - projects showcase with admin CMS`
 
@@ -399,7 +399,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: "20"
+          node-version: "24"
           cache: "npm"
       - run: npm ci
       - name: Build
