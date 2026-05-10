@@ -13,7 +13,7 @@ interface ProjectCardProps {
 
 export default function ProjectCard({ project }: ProjectCardProps) {
   return (
-    <Card className="flex flex-col overflow-hidden transition-all duration-300 hover:shadow-md hover:border-primary/50 group">
+    <Card className="relative flex flex-col overflow-hidden transition-all duration-300 hover:shadow-md hover:border-primary/50 group">
       {/* Cover Image */}
       <div className="relative aspect-video w-full overflow-hidden bg-surface-hover">
         {project.coverImage ? (

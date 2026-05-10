@@ -4,6 +4,7 @@ import { useEffect, useState, Suspense } from "react";
 import { useSearchParams, notFound } from "next/navigation";
 import Image from "next/image";
 import Link from "next/link";
+import Lightbox from "@/components/ui/Lightbox";
 import { ArrowLeft, ExternalLink, Code } from "lucide-react";
 import { getProjectBySlug } from "@/lib/firebase/firestore";
 import type { Project } from "@/types";
@@ -106,16 +107,12 @@ function ProjectDetailsContent() {
 
       {/* Main Cover */}
       {project.coverImage && (
-        <div className="relative aspect-video w-full overflow-hidden rounded-xl border border-border bg-surface-hover">
-          <Image
-            src={project.coverImage}
-            alt={`${project.title} cover`}
-            fill
-            className="object-cover"
-            unoptimized
-            priority
-          />
-        </div>
+        <Lightbox
+          src={project.coverImage}
+          alt={`${project.title} cover`}
+          className="aspect-video w-full rounded-xl border border-border"
+          imageClassName="priority"
+        />
       )}
 
       {/* Content */}
@@ -149,15 +146,12 @@ function ProjectDetailsContent() {
           <h2 className="text-2xl font-bold tracking-tight">Gallery</h2>
           <div className="grid gap-4 sm:grid-cols-2">
             {project.images.map((img, i) => (
-              <div key={i} className="relative aspect-video w-full overflow-hidden rounded-xl border border-border bg-surface-hover">
-                <Image
-                  src={img}
-                  alt={`${project.title} screenshot ${i + 1}`}
-                  fill
-                  className="object-cover"
-                  unoptimized
-                />
-              </div>
+              <Lightbox
+                key={i}
+                src={img}
+                alt={`${project.title} screenshot ${i + 1}`}
+                className="aspect-video w-full rounded-xl border border-border"
+              />
             ))}
           </div>
         </div>
